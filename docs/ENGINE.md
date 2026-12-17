@@ -1,0 +1,31 @@
+# The Heart · engineering study
+
+## What the 3D model represents
+
+This is an original **provisional V8 demonstrator** built for APEX. The McLaren P1 uses the hybrid-specific M838TQ, a derivative of the M838T. The demonstrator illustrates a flat-plane crank, two banks of four cylinders and two turbochargers. Its geometry, surface finishes, operating speed, packaging and valve timing are illustrative. It is neither a scan nor a CAD reproduction of McLaren's engine. The exploded arrangement is a teaching aid and is unsuitable for service work.
+
+O modelo é um **demonstrador provisório de um V8** criado para o APEX. A P1 usa a versão M838TQ da família M838T. Geometria, acabamentos, velocidade e sincronização são ilustrativos. A vista explodida serve para entender o conjunto. Ela não reproduz um modelo CAD da McLaren nem orienta intervenções no motor.
+
+### Evidence and rights
+
+- [McLaren P1 technical dossier, reproduced by NetCarShow](https://www.netcarshow.com/mclaren/2014-p1/) describes the M838TQ, flat-plane crank, dry sump and turbochargers.
+- [Car and Driver](https://www.caranddriver.com/news/a15370070/ten-things-you-probably-didnt-know-and-neither-did-we-about-mclarens-p1/) discusses the reinforced aluminium block and the absence of accessory belts. The chain in this study is a schematic timing drive.
+- [NASA Glenn](https://www.grc.nasa.gov/www/k-12/airplane/engopt.html) explains the four strokes, piston, rod, crank and valves. [Garrett Motion](https://www.garrettmotion.com/knowledge-center-category/oem/what-is-a-turbo-and-how-does-it-work/) describes the turbine and compressor. [Internal combustion engine](https://en.wikipedia.org/wiki/Internal_combustion_engine) provides general references for lubrication, cooling and supporting parts. These are references for function only. Per-part links are in `src/engine/parts.ts`.
+- Searches of downloadable Sketchfab listings for [M838T](https://api.sketchfab.com/v3/search?type=models&q=M838T&downloadable=true), [M838TQ](https://api.sketchfab.com/v3/search?type=models&q=M838TQ&downloadable=true) and [McLaren P1 engine](https://api.sketchfab.com/v3/search?type=models&q=McLaren%20P1%20engine&downloadable=true), plus GitHub repository searches, yielded no verifiable independent power unit with licensed, separable internals. The M838TQ hits were whole vehicles. A GrabCAD search page did not expose sufficient geometry or rights information. No geometry, textures or photography from these results were imported.
+- The included procedural geometry is project code. It uses Three.js primitives, custom curves, extrusion, lathe surfaces, vertex colours and local studio lighting. No runtime request to a model service is required.
+
+## Scope and mechanics
+
+The default assembly has **55 selectable units** in five systems, with 141,768 rendered triangles, 98,528 in unique geometry buffers. Each unit has its own transform and standard PBR material. Some units represent sets, e.g. fasteners per cover, paired valves, timing sprockets and a complete manifold. The inventory lists each piston, connecting rod and camshaft separately. No validated component breakdown, exact fasteners, power electronics, lubrication circuit or thermal model is implied. The rendered contact shadow approximates the footprint. Blender import was not tested because the bundled geometry is generated in JavaScript.
+
+- The explosion uses normalized rest transforms and deterministic smoothstep interpolation. Outer structures move first. Repeated disassembly is independent of prior frames.
+- Mechanical motion opens a cutaway. For crank radius `r`, rod length `L` and local crank angle `a`, the slider position along each cylinder is `r cos(a) + sqrt(L² − r² sin²(a))`. The rod rotates by the angle required to keep both pins joined. The paired valve lift and turbo spin are simplified visual cues. They do not reproduce a measured cam profile, firing order or pressure-dependent turbo speed.
+- Drag or pinch to inspect. The camera controls and searchable part index provide alternatives to gestures. Keyboard users can operate buttons with Enter or Space and adjust disassembly with arrow keys. With reduced motion, the explosion and camera move immediately. The mechanical cycle always requires explicit activation.
+- When WebGL is unavailable the same catalogue, part descriptions, separation slider and motion controls drive a 2D front schematic. Overlapping cylinders share a representative profile. Orbiting and 3D material inspection require WebGL.
+
+## Replacing the model
+
+1. Obtain a licence permitting modification and public redistribution of a dimensionally verified P1 engine. Record supplier, author, licence, attribution, provenance and modifications in `ASSET_LICENSES.md`. Review original CAD dimensions, exploded paths, material tags, pivots and mechanical constraints with a subject specialist.
+2. In Blender, prepare a Y-up glTF scene, crank axis along +Z, crank centre at the origin. Normalize scale to the procedural study or update the metadata and camera fit. Give each part a **unique non-nested root** named after its `mesh` field in `src/engine/parts.ts`, e.g. `apex_crank`, `apex_piston_A1`. Child meshes may hold standard PBR materials. Bake rigid transforms, omit rigs and avoid negative scale. The loader preserves original world transforms at rest. Update the rest-frame pivots, travel vectors, camera directions, dependencies, descriptions and sources in the inventory. Update the motion model and 2D diagram if the topology changes.
+3. Export a self-contained binary glTF to `public/models/engines/p1.glb`. Standard uncompressed and Meshopt-compressed meshes are supported. Set `VITE_ENGINE_GLB=models/engines/p1.glb` in a project-root `.env.local`, restart the dev server or rebuild. Leave the variable unset for the bundled model. The loader checks required names and falls back to the labelled 2D view on failure. It never silently swaps in another third-party engine.
+4. Run `npm run typecheck`, `npm test -- tests/engine.test.ts`, and the browser suite. Check bind transforms, missing meshes, ray picking, disassembly at 0/50/100 percent, collisions, shadow bounds, camera framing, motion phases and resource disposal. Update the visible provisional label only after both rights and fidelity are verified.

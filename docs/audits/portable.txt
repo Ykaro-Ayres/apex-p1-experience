@@ -1,0 +1,6 @@
+Chapter icon
+Chapter studio
+Loaded embedded GLB
+Both interior photos decoded offline
+Chapter legacy
+PASS · Offline HTML, 390 px, touch, 1080p video, WebGL, paint, timeline, zero network requests
