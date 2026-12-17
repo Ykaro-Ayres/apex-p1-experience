@@ -77,7 +77,7 @@ test('silent entry, reduced motion, language persistence, chapters and timeline'
   await expect(page.locator('#icon h2')).toBeInViewport()
   await expect(page.locator('video')).toHaveJSProperty('paused', true)
   await chapter(page, 'legacy')
-  await page.getByRole('button', { name: '2015' }).click()
+await page.getByRole('button', { name: '2015', exact: true }).click()
   await expect(page.locator('.legacy-story h3')).toContainText('375')
   await page.getByRole('button', { name: 'Créditos e fontes' }).click()
   await expect(page.locator('.credits')).toBeVisible()
