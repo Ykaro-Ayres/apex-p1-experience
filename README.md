@@ -105,3 +105,4 @@ The workflow sets `VITE_SITE_URL` and `VITE_REPO_URL` from GitHub. Add a reposit
 ## Credits and rights
 
 Designed and developed by **[Ykaro Steffano Souza da Silva](https://ykaro-ayres.github.io/Portifolio/)**. The [project licence](LICENSE) reserves rights in the original work. Photography by Rutger van der Maar, Norbert Aepli and Axion23, with crops by ReneeWrites and Tony Patt. [Asset licences](ASSET_LICENSES.md) identify the Creative Commons terms, font and software licences, and supplied media. The build writes dependency notices to `dist/info/THIRD_PARTY.txt`.
+
