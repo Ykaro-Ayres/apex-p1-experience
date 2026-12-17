@@ -8,8 +8,6 @@ coverage/
 .DS_Store
 APEX.html
 offline/
-# User-supplied private model and cockpit photographs
-public/local/
 docs/screens/studio*.jpg
 docs/screens/interior*.jpg
 docs/screens/air.jpg
