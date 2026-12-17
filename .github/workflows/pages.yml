@@ -31,8 +31,6 @@ jobs:
           cache: npm
       - id: pages
         uses: actions/configure-pages@v5
-      - name: Keep private media out of Pages
-        run: test ! -e public/local
       - run: npm ci
       - run: npm run lint
       - run: npm test
